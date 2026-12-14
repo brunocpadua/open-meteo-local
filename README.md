@@ -20,13 +20,15 @@ This integration requests the data in Home Assistant's time zone (or one you cho
 
 ## Installation
 
-This repository is private, so it is installed manually:
+### HACS
 
-1. Copy `custom_components/open_meteo_local` into your Home Assistant `config/custom_components/` folder.
-2. Restart Home Assistant.
+1. HACS → ⋮ → **Custom repositories** → add `https://github.com/brunocpadua/open-meteo-local`, category **Integration**.
+2. Install **Open-Meteo Local** and restart Home Assistant.
 3. **Settings → Devices & services → Add integration → Open-Meteo Local**.
 
-To update, copy the folder again and restart.
+### Manual
+
+Copy `custom_components/open_meteo_local` into your `config/custom_components/` folder and restart Home Assistant.
 
 ## Options
 
