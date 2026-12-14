@@ -1,39 +1,43 @@
 # Open-Meteo Local
 
-Integração do Home Assistant para a previsão do [Open-Meteo](https://open-meteo.com/) com **os dias no seu fuso horário**.
+Home Assistant integration for the [Open-Meteo](https://open-meteo.com/) forecast with **days in your own time zone**.
 
-A integração oficial do Open-Meteo pede os dados em UTC. Em fusos como o de Brasília (UTC−3) isso faz:
-- o dia de hoje **sumir da previsão às 21h**;
-- a chuva de cada dia ser somada de **21h a 21h**, e não de meia-noite a meia-noite.
+The built-in Open-Meteo integration requests data in UTC. In time zones such as Brasília (UTC−3) this means:
+- today **disappears from the forecast at 21:00**;
+- each day's rain is summed from **21:00 to 21:00** instead of midnight to midnight.
 
-Esta integração pede os dados no fuso do Home Assistant (ou outro que você escolher) e resolve as duas coisas.
+This integration requests the data in Home Assistant's time zone (or one you choose), which fixes both.
 
-## O que tem
+## Features
 
-- Previsão **diária** (até 16 dias) e **por hora** (até 384 h), no seu fuso.
-- **Modelo escolhível:** "best match", ECMWF, GFS, ICON, GEM, Météo-France, UK Met Office, JMA.
-- Probabilidade de chuva, mm, sensação térmica, vento e rajadas, UV, ponto de orvalho, pressão e nebulosidade.
-- `clear-night` à noite em vez de "ensolarado".
-- Se a API cair, mantém a última previsão boa por até 6 h em vez de ficar indisponível.
-- Atributos extras: `sunrise`, `sunset` (de hoje), `model`, `forecast_days`, `observed_at`.
-- Sem chave de API e sem custo.
+- **Daily** forecast (up to 16 days) and **hourly** forecast (up to 384 h), in your time zone.
+- **Selectable model:** best match, ECMWF, GFS, ICON, GEM, Météo-France, UK Met Office, JMA.
+- Precipitation probability and amount, apparent temperature, wind and gusts, UV index, dew point, pressure and cloud cover.
+- `clear-night` after sunset instead of "sunny".
+- If the API is down, keeps the last good forecast for up to 6 h instead of going unavailable.
+- Extra attributes: `sunrise`, `sunset` (today), `model`, `forecast_days`, `observed_at`.
+- No API key, no cost.
 
-## Instalação (HACS)
+## Installation
 
-1. HACS → ⋮ → **Repositórios personalizados** → adicione `https://github.com/brunocpadua/ha-open-meteo-local`, categoria **Integração**.
-2. Instale **Open-Meteo Local** e reinicie o Home Assistant.
-3. **Configurações → Dispositivos e serviços → Adicionar integração → Open-Meteo Local**.
+This repository is private, so it is installed manually:
 
-## Opções
+1. Copy `custom_components/open_meteo_local` into your Home Assistant `config/custom_components/` folder.
+2. Restart Home Assistant.
+3. **Settings → Devices & services → Add integration → Open-Meteo Local**.
 
-| Opção | Padrão | Observação |
+To update, copy the folder again and restart.
+
+## Options
+
+| Option | Default | Notes |
 |---|---|---|
-| Dias de previsão | 7 | 1–16. Depois de ~7–10 dias é só tendência. |
-| Previsão por hora | 48 h | 24–384 h |
-| Modelo | best match | Nem todo modelo cobre 16 dias (ICON ~7, ECMWF 15). Dias sem dado ficam ocultos. |
-| Intervalo | 30 min | 10–180 min |
-| Fuso horário | `auto` | `auto` = fuso do Home Assistant, ou um nome IANA (`America/Sao_Paulo`). |
+| Forecast days | 7 | 1–16. Beyond ~7–10 days it is only a trend. |
+| Hourly forecast | 48 h | 24–384 h |
+| Model | best match | Not every model covers 16 days (ICON ~7, ECMWF 15). Days without data are hidden. |
+| Update interval | 30 min | 10–180 min |
+| Time zone | `auto` | `auto` = Home Assistant's time zone, or an IANA name (`America/Sao_Paulo`). |
 
-Tudo pode ser mudado depois em **Configurar** na integração.
+Everything can be changed later with **Configure** on the integration.
 
-Dados meteorológicos por [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
