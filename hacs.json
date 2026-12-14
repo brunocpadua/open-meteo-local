@@ -1,0 +1,5 @@
+{
+  "name": "Open-Meteo Local",
+  "homeassistant": "2025.1.0",
+  "render_readme": true
+}

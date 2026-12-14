@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Open-Meteo Local",
+        "description": "Open-Meteo forecast with days in your own time zone.",
+        "data": {
+          "name": "Name",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "forecast_days": "Forecast days",
+          "forecast_hours": "Hourly forecast (hours)",
+          "model": "Weather model",
+          "scan_interval": "Update interval",
+          "timezone": "Time zone"
+        },
+        "data_description": {
+          "forecast_days": "1–16. Beyond ~7–10 days it is only a trend.",
+          "forecast_hours": "How many hours ahead the hourly forecast covers.",
+          "model": "Not every model covers 16 days; missing days are hidden.",
+          "scan_interval": "Minutes between API calls (free, no key).",
+          "timezone": "'auto' uses Home Assistant's time zone, or an IANA name such as America/Sao_Paulo. Days run midnight to midnight in this zone."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Open-Meteo with these settings.",
+      "invalid_timezone": "Unknown time zone. Use 'auto' or an IANA name such as America/Sao_Paulo."
+    },
+    "abort": {
+      "already_configured": "This location is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Open-Meteo Local options",
+        "data": {
+          "forecast_days": "Forecast days",
+          "forecast_hours": "Hourly forecast (hours)",
+          "model": "Weather model",
+          "scan_interval": "Update interval",
+          "timezone": "Time zone"
+        },
+        "data_description": {
+          "forecast_days": "1–16. Beyond ~7–10 days it is only a trend.",
+          "forecast_hours": "How many hours ahead the hourly forecast covers.",
+          "model": "Not every model covers 16 days; missing days are hidden.",
+          "scan_interval": "Minutes between API calls (free, no key).",
+          "timezone": "'auto' uses Home Assistant's time zone, or an IANA name such as America/Sao_Paulo. Days run midnight to midnight in this zone."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Open-Meteo with these settings.",
+      "invalid_timezone": "Unknown time zone. Use 'auto' or an IANA name such as America/Sao_Paulo."
+    }
+  }
+}

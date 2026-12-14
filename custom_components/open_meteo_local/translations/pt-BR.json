@@ -1,0 +1,59 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Open-Meteo Local",
+        "description": "Previsão do Open-Meteo com os dias no seu fuso horário.",
+        "data": {
+          "name": "Nome",
+          "latitude": "Latitude",
+          "longitude": "Longitude",
+          "forecast_days": "Dias de previsão",
+          "forecast_hours": "Previsão por hora (horas)",
+          "model": "Modelo meteorológico",
+          "scan_interval": "Intervalo de atualização",
+          "timezone": "Fuso horário"
+        },
+        "data_description": {
+          "forecast_days": "1–16. Depois de ~7–10 dias é só tendência.",
+          "forecast_hours": "Quantas horas à frente a previsão por hora cobre.",
+          "model": "Nem todo modelo cobre 16 dias; dias sem dado ficam ocultos.",
+          "scan_interval": "Minutos entre consultas à API (grátis, sem chave).",
+          "timezone": "'auto' usa o fuso do Home Assistant, ou um nome IANA como America/Sao_Paulo. Os dias vão de meia-noite a meia-noite nesse fuso."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível consultar o Open-Meteo com essas configurações.",
+      "invalid_timezone": "Fuso desconhecido. Use 'auto' ou um nome IANA como America/Sao_Paulo."
+    },
+    "abort": {
+      "already_configured": "Esta localização já está configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Open-Meteo Local",
+        "data": {
+          "forecast_days": "Dias de previsão",
+          "forecast_hours": "Previsão por hora (horas)",
+          "model": "Modelo meteorológico",
+          "scan_interval": "Intervalo de atualização",
+          "timezone": "Fuso horário"
+        },
+        "data_description": {
+          "forecast_days": "1–16. Depois de ~7–10 dias é só tendência.",
+          "forecast_hours": "Quantas horas à frente a previsão por hora cobre.",
+          "model": "Nem todo modelo cobre 16 dias; dias sem dado ficam ocultos.",
+          "scan_interval": "Minutos entre consultas à API (grátis, sem chave).",
+          "timezone": "'auto' usa o fuso do Home Assistant, ou um nome IANA como America/Sao_Paulo. Os dias vão de meia-noite a meia-noite nesse fuso."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível consultar o Open-Meteo com essas configurações.",
+      "invalid_timezone": "Fuso desconhecido. Use 'auto' ou um nome IANA como America/Sao_Paulo."
+    }
+  }
+}
